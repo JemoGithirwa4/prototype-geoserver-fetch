@@ -15,3 +15,62 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+<!-- Project context below. Keep it outside the nextjs-agent-* blocks above: `next dev` rewrites only those blocks. -->
+
+# prototype-geoserver
+
+Internal demo: the Ethiopia health facilities CSV goes into a remote GeoServer, and a Next.js + Leaflet page shows it. The code will later be ported into an existing Next.js project.
+
+## Stack
+
+From [spec 0001](docs/specs/0001-stack-architecture/index.md).
+
+- **Language / Runtime**: TypeScript (strict), Node 20; Python 3.10+ for the upload script
+- **Framework**: Next.js 16.5 (App Router), React 19.3
+- **Key dependencies**: Leaflet 1.9.4, react-leaflet 5.0; script side `requests`, `pyshp`, `python-dotenv` in `scripts/.venv`
+- **Map server**: existing remote GeoServer (`test-dmmg`), workspace `va_prototype`, read over WFS 1.0.0 GeoJSON through `app/api/wfs/route.ts`. No local Docker.
+- **Package manager**: npm (Python: `pip` in `scripts/.venv` with `scripts/requirements.txt`)
+
+## Build approach
+
+Skateboard: ship the thinnest usable whole (facilities on a map), then grow it (panel, info box).
+
+## Commands
+
+```bash
+npm install                # Install
+npm run dev                # Dev server (local only, no hosting)
+npm run build              # Build
+npm run lint               # Lint (ESLint, next core web vitals + TS)
+npm run check:geoserver    # Anonymous WFS GetCapabilities against GEOSERVER_URL in .env
+# Test: none set up yet
+```
+
+## Specs
+
+Stored in `docs/specs/NNNN-title/` (`index.md`, `rationale.md`, `verify.md`). Scope lives in `docs/scope/scope.md`.
+
+## Rules
+
+- **Do not upgrade Next.js, React, or react-leaflet unless the engineer asks.** Versions track the Next.js project this prototype will be ported into. This counts as declining the Next.js upgrade reminders above.
+- `lib/` is framework free TypeScript (no React or Next imports). `components/` only render.
+- The map is client only: `app/page.tsx` stays a Server Component and renders `components/MapClient.tsx`, which loads `MapView` with `next/dynamic(..., { ssr: false })`.
+- No default Leaflet PNG markers. Use `CircleMarker` or a `divIcon`.
+- Filter by mounting one `LayerGroup` per type value from React state. Never hide features via `style`, never change `<GeoJSON data>` after mount, no imperative `addLayer`/`removeLayer`.
+- Config comes from `config/*.json` through static imports (the `lib/layers/` registry). Never read `config/` with `fs` at runtime. Never hardcode a layer field name.
+- The browser never calls GeoServer directly; only `app/api/wfs/route.ts` does, and only WFS GetFeature (never `/rest`). `lib/wfs.ts` is the only code that knows the proxy path.
+- Env split: root `.env` holds `GEOSERVER_URL` and `GEOSERVER_WORKSPACE` only; REST credentials live only in `scripts/.env`. Do not create `.env.local` or `.env.development`.
+- `cacheComponents` stays off in `next.config.ts` (the WFS route uses `dynamic = "force-dynamic"`).
+
+## Agent skills
+
+- [vercel-react-best-practices](.agents/skills/vercel-react-best-practices/): `vercel-labs/agent-skills`, React and Next.js performance rules for app and component code
+
+Declined: community Leaflet, GeoServer and Next.js pattern skills, `geoserver-mcp` · MCP servers: `next-devtools` (recommended, not connected yet)
+
+## Context files
+
+<!-- Nested AGENTS.md files are listed here as they are created -->
+
+_Drafted by /audit from the repo, worth a quick human pass. Edit freely: once a line stops matching this draft, later runs treat it as curated and will flag rather than overwrite it._
