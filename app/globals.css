@@ -1,0 +1,28 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.page {
+  height: 100dvh;
+}
+
+.map {
+  height: 100%;
+  width: 100%;
+}
+
+.map--loading {
+  display: grid;
+  place-items: center;
+  color: #555;
+  background: #f2f2f2;
+}

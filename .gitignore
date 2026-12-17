@@ -1,0 +1,32 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+
+# env files: secrets stay local, examples are committed
+.env*
+!.env.example
+
+# upload script (Python venv and generated Shapefile output)
+scripts/.venv/
+scripts/build/
+*.zip
+__pycache__/
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

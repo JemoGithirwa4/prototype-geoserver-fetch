@@ -1,0 +1,98 @@
+# Scope: GeoServer + Leaflet prototype
+
+A local prototype that loads the Ethiopia health facilities dataset into GeoServer and shows it on an OpenStreetMap based web map, with a layer panel inspired by the dudumapper.icipe.org dataset card. It is an internal demo for the team, to prove the GeoServer to Leaflet pattern end to end.
+
+**Build approach:** Skateboard (ship the smallest usable whole first, then grow it: facilities on a map, then the panel and info box).
+**Build order:** 1 → 3 → 4, then 5, 6, 7.
+**Workflow:** Alpha (after `/develop`, `/check verify` on the real map). The project default level of rigor. `/architect` is the recommended first stop for a feature with a real decision, but skippable when you already know the build. Any feature can carry its own tag (e.g. `· Beta`) to do more or less.
+
+_These are recommendations to keep your build orderly, not requirements. Skip anything that does not fit: if you already know how to build a feature, use `/develop` and skip `/architect`. You decide when a feature is `done`._
+
+## At a glance
+
+| # | Feature | Phase | Status |
+|---|---------|-------|--------|
+| 1 | Stack & architecture | Foundation | in-progress |
+| 2 | Coding standards & tooling | Foundation | planned |
+| 3 | Layer data model & config | Foundation | planned |
+| 4 | Upload script | Slice 1 | planned |
+| 5 | Facilities map | Slice 2 | planned |
+| 6 | Layer panel | Slice 3 | planned |
+| 7 | Facility info box | Slice 3 | planned |
+
+## Foundations
+
+### 1. Stack & architecture · in-progress
+Use the existing remote GeoServer (`test-dmmg`, no local Docker), a Python upload script, and a Next.js + react-leaflet map page that reaches GeoServer's WFS through its own `/api/wfs` route (same origin, no CORS). Then scaffold a runnable project.
+**Done when:** the decisions are recorded in a spec, GeoServer is reachable (`npm run check:geoserver` passes), and an empty map page loads in the browser.
+spec [0001](../specs/0001-stack-architecture/index.md) · code in `app/`, `components/`, `lib/`, `config/`, `scripts/`
+- [x] Decide the stack (spec): `/architect stack & architecture`
+- [x] Scaffold from the decision: `/develop stack & architecture`
+- [ ] Verify it: `/check verify stack & architecture`
+
+### 2. Coding standards & tooling
+Capture conventions from the real scaffolded project, then install light lint and format tooling.
+**Done when:** root `AGENTS.md` reflects the real stack, and lint and format run clean.
+- [ ] Capture conventions + tooling choices: `/audit`
+
+### 3. Layer data model & config · needs a decision
+How the facilities live in GeoServer (store kind, workspace and layer names, attribute names and types, CRS), plus the small config that keeps the layer generic: layer name, the type field (`VL_Facility_Type`), its values, and their colors.
+**Done when:** the layer schema and the config shape are recorded, and a second dataset could be added by writing a new config, not new code.
+- [ ] Design it (spec): `/architect layer data model & config`
+
+## Slice 1: Data in GeoServer
+
+### 4. Upload script · Beta
+A script that loads `Ethiopia_healthfacilities.csv` into GeoServer through its REST API and publishes the layer. Data rules are already decided: `New_Latitude` / `New_Longitude` are the canonical coordinates (ignore `Latitude` / `Longitude`); strip the UTF-8 BOM; trim names; keep UTF-8 (one name has an accent); reject any row with missing coordinates or coordinates outside Ethiopia's bounding box (3 to 15 N, 33 to 48 E) and print a report of rejected rows rather than fixing them.
+**Done when:** running the script against a fresh GeoServer publishes the layer with 59 features, reports 0 rejected, and running it again does not duplicate anything. Tefera Hailu Mémorial Hospital renders correctly via WFS.
+- [ ] Build it: `/develop upload script`
+- [ ] Verify it: `/check verify upload script`
+- [ ] Test it: `/test upload script`
+
+## Slice 2: Facilities on a map
+
+### 5. Facilities map
+An OpenStreetMap basemap that loads the published layer from GeoServer as WFS GeoJSON and draws every facility. With this slice the prototype is a usable whole.
+**Done when:** the page opens centered on Ethiopia, all 59 facilities appear, and a clear message shows if GeoServer is unreachable.
+- [ ] Build it: `/develop facilities map`
+
+## Slice 3: Panel and info box
+
+### 6. Layer panel · needs a decision
+A side panel like the dudumapper dataset card: dataset title and short description at the top, a toggle per facility type (Diagnosis Only, Diagnosis and Treatment), "show only", "show all", "hide all", and a legend with purple and green cross icons that match the markers. Driven by the layer config.
+**Done when:** each toggle shows or hides its type on the map, "show only" leaves just that type, "show all" and "hide all" work, and the legend icons match the map markers.
+- [ ] Design it (spec): `/architect layer panel`
+
+### 7. Facility info box
+Replaces popups with a small fixed box (for example bottom left of the map) that shows the clicked facility's name, VL facility type, and coordinates.
+**Done when:** clicking a facility fills the box, clicking another updates it, and clicking empty map or the close button clears it.
+- [ ] Build it: `/develop facility info box`
+
+## Deferred
+Out of scope for the current build pass, kept so the plan stays honest.
+- **Full dataset card**: source, record count, date, and a download link for the dataset · needs a decision
+- **Second layer / layer catalog**: list and switch between several datasets, once the generic config has a second user · needs a decision
+- **Shared hosted demo**: deploy so colleagues can open it by link. Needs CORS on GeoServer or a proxy: the Next.js `/api/wfs` route from spec 0001 is that proxy, so a host that runs the Next.js server covers it · needs a decision
+
+## Legend
+
+**The decision box.** Every feature carries exactly one, the sub-task whose label ends with `(spec)`. Its wording varies (`Design it (spec)` normally, `Decide the stack (spec)` on Stack & architecture), so skills locate it by that `(spec)` suffix, never by an exact label. Every other box is an execution box and `/architect` never ticks one.
+
+**Feature lifecycle**: the scope updates as a feature moves; each row is what it shows and who sets it:
+
+| State | Set by | The feature shows |
+|---|---|---|
+| `planned` · needs a decision | `/scope` | one box: `Design it (spec): /architect <feature>` |
+| `in-progress` (designed) | **`/architect` at spec capture** | `Design it` ticked; spec linked; `Build it: /develop <feature>` + **2 to 5 milestones**; the tier's closing boxes (`Verify it` Alpha+, `Test it` Beta+, `Review it` + `Document it` GA); any surfaced follow-up enrolled |
+| `in-progress` (building) | `/develop` | milestone sub-boxes tick one by one; code pointer filled |
+| `in-progress` (verified) | `/check verify` | `Build it` + milestones ticked; `Verify it` ticked |
+| `done` | **you, when you decide it is** (any skill sets it when you say so); `/sync` reconciles | boxes you ran ticked, skipped ones marked skipped; the tier's last stage (`Prototype` → after `/develop`; `Alpha` → after `/check verify`; `Beta`/`GA` → after `/test`) is the suggested point to call it done; `/sync` captures conventions |
+
+- **Next step** = the first unticked box (always a command or a tracked milestone).
+- **needs a decision** = run `/architect` first; otherwise straight to `/develop` (or `/audit` for standards & tooling). The tag drops once the spec is captured.
+- **Atomic build tasks live in the spec's `## Build plan`, not here**: the scope carries only the milestone rollup.
+- **Status** `planned` → `in-progress` → `done`, plus `existing` (pre-workflow) and `dropped` (de-scoped, kept for history).
+- **Approach tag** beside a heading (e.g. `· Facade`) overrides the project default for that feature; no tag = inherits it.
+- **Workflow tier tag** beside a heading (e.g. `· GA`, `· Prototype`) sets that one feature's rigor above or below the project default; no tag inherits the default. It decides the feature's check boxes and each skill's next suggestion.
+- **Workflow** (header line) is the project default, what runs after `/develop`: **Prototype** = nothing (trust develop's own build time self check); **Alpha** = `/check verify`; **Beta** = `/check verify` then `/test`; **GA** = adds a fresh model `/check review` then `/document`. A feature built on an unratified decision (an `Assumed` spec) stays flagged, but that never blocks `done`.
+- **Pointer line** (`spec <n> · code in <path>`): the spec link added by `/architect`, the code path by `/develop`.
