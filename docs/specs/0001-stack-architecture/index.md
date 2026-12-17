@@ -1,7 +1,7 @@
 # 0001. Next.js map app and Python upload script on the remote GeoServer
 
 **Date**: 2026-12-17
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 

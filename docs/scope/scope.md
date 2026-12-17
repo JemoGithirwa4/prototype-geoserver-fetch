@@ -12,7 +12,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
-| 1 | Stack & architecture | Foundation | in-progress |
+| 1 | Stack & architecture | Foundation | done |
 | 2 | Coding standards & tooling | Foundation | planned |
 | 3 | Layer data model & config | Foundation | planned |
 | 4 | Upload script | Slice 1 | planned |
@@ -22,7 +22,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 
 ## Foundations
 
-### 1. Stack & architecture · in-progress
+### 1. Stack & architecture · done
 Use the existing remote GeoServer (`test-dmmg`, no local Docker), a Python upload script, and a Next.js + react-leaflet map page that reaches GeoServer's WFS through its own `/api/wfs` route (same origin, no CORS). Then scaffold a runnable project.
 **Done when:** the decisions are recorded in a spec, GeoServer is reachable (`npm run check:geoserver` passes), and an empty map page loads in the browser.
 spec [0001](../specs/0001-stack-architecture/index.md) · code in `app/`, `components/`, `lib/`, `config/`, `scripts/`
