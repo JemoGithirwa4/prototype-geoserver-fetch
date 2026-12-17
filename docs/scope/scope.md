@@ -28,7 +28,7 @@ Use the existing remote GeoServer (`test-dmmg`, no local Docker), a Python uploa
 spec [0001](../specs/0001-stack-architecture/index.md) · code in `app/`, `components/`, `lib/`, `config/`, `scripts/`
 - [x] Decide the stack (spec): `/architect stack & architecture`
 - [x] Scaffold from the decision: `/develop stack & architecture`
-- [ ] Verify it: `/check verify stack & architecture`
+- [x] Verify it: `/check verify stack & architecture`
 
 ### 2. Coding standards & tooling
 Capture conventions from the real scaffolded project, then install light lint and format tooling.
