@@ -43,6 +43,8 @@ npm install                # Install
 npm run dev                # Dev server (local only, no hosting)
 npm run build              # Build
 npm run lint               # Lint (ESLint, next core web vitals + TS)
+npm run format             # Format (Prettier, defaults)
+npm run format:check       # Check formatting without writing
 npm run check:geoserver    # Anonymous WFS GetCapabilities against GEOSERVER_URL in .env
 # Test: none set up yet
 ```

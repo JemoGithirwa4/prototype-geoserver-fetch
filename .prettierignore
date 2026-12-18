@@ -1,0 +1,15 @@
+.next/
+out/
+build/
+node_modules/
+package-lock.json
+next-env.d.ts
+scripts/.venv/
+scripts/build/
+data/
+docs/
+AGENTS.md
+CLAUDE.md
+.agents/
+.claude/
+skills-lock.json

@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "check:geoserver": "node --env-file-if-exists=.env scripts/check-geoserver.mjs"
   },
   "dependencies": {
@@ -23,6 +25,8 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "eslint-config-prettier": "^10.2.0",
+    "prettier": "3.10.3",
     "typescript": "^5"
   }
 }

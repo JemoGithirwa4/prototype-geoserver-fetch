@@ -9,7 +9,11 @@ export default function MapView() {
   const { basemap, view } = mapConfig;
   return (
     <MapContainer center={view.center} zoom={view.zoom} className="map">
-      <TileLayer url={basemap.tileUrl} attribution={basemap.attribution} maxZoom={basemap.maxZoom} />
+      <TileLayer
+        url={basemap.tileUrl}
+        attribution={basemap.attribution}
+        maxZoom={basemap.maxZoom}
+      />
     </MapContainer>
   );
 }

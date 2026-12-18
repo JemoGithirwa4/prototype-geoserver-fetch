@@ -13,7 +13,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | # | Feature | Phase | Status |
 |---|---------|-------|--------|
 | 1 | Stack & architecture | Foundation | done |
-| 2 | Coding standards & tooling | Foundation | planned |
+| 2 | Coding standards & tooling | Foundation | done |
 | 3 | Layer data model & config | Foundation | planned |
 | 4 | Upload script | Slice 1 | planned |
 | 5 | Facilities map | Slice 2 | planned |
@@ -30,10 +30,11 @@ spec [0001](../specs/0001-stack-architecture/index.md) · code in `app/`, `compo
 - [x] Scaffold from the decision: `/develop stack & architecture`
 - [x] Verify it: `/check verify stack & architecture`
 
-### 2. Coding standards & tooling
+### 2. Coding standards & tooling · done
 Capture conventions from the real scaffolded project, then install light lint and format tooling.
 **Done when:** root `AGENTS.md` reflects the real stack, and lint and format run clean.
-- [ ] Capture conventions + tooling choices: `/audit`
+- [x] Capture conventions + tooling choices: `/audit`
+- [x] Install format tooling: `/develop coding standards & tooling`
 
 ### 3. Layer data model & config · needs a decision
 How the facilities live in GeoServer (store kind, workspace and layer names, attribute names and types, CRS), plus the small config that keeps the layer generic: layer name, the type field (`VL_Facility_Type`), its values, and their colors.

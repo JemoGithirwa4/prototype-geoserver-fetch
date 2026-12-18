@@ -3,7 +3,9 @@
 const base = process.env.GEOSERVER_URL?.replace(/\/+$/, "");
 
 if (!base) {
-  console.error("GEOSERVER_URL is not set. Copy .env.example to .env and fill it in.");
+  console.error(
+    "GEOSERVER_URL is not set. Copy .env.example to .env and fill it in.",
+  );
   process.exit(1);
 }
 
@@ -18,6 +20,8 @@ try {
   }
   console.log("GeoServer is reachable.");
 } catch (err) {
-  console.error(`GET ${url} failed: ${err instanceof Error ? err.message : err}`);
+  console.error(
+    `GET ${url} failed: ${err instanceof Error ? err.message : err}`,
+  );
   process.exit(1);
 }
