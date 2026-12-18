@@ -1,0 +1,32 @@
+{
+  "name": "health_facilities",
+  "title": "Ethiopia health facilities",
+  "description": "Health facilities offering viral load (VL) testing, by VL facility type.",
+  "source": "data/Ethiopia_healthfacilities.csv",
+  "geometry": { "lon": "New_Longitude", "lat": "New_Latitude" },
+  "bounds": { "south": 3, "north": 15, "west": 33, "east": 48 },
+  "fields": [
+    { "column": "Hospital", "name": "name", "type": "C", "label": "Facility" },
+    {
+      "column": "VL_Facility_Type",
+      "name": "vl_type",
+      "type": "C",
+      "label": "VL facility type"
+    }
+  ],
+  "titleField": "name",
+  "typeField": "vl_type",
+  "values": [
+    {
+      "value": "Diagnosis Only",
+      "label": "Diagnosis Only",
+      "color": "#984EA3"
+    },
+    {
+      "value": "Diagnosis and Treatment",
+      "label": "Diagnosis and Treatment",
+      "color": "#4DAF4A"
+    }
+  ],
+  "marker": "divIcon"
+}
