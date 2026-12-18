@@ -46,6 +46,13 @@ npm run lint               # Lint (ESLint, next core web vitals + TS)
 npm run format             # Format (Prettier, defaults)
 npm run format:check       # Check formatting without writing
 npm run check:geoserver    # Anonymous WFS GetCapabilities against GEOSERVER_URL in .env
+npm run lint:py            # Lint Python (ruff check scripts, needs scripts/.venv)
+npm run format:py          # Format Python (ruff format scripts)
+npm run format:py:check    # Check Python formatting without writing
+
+# Python venv for the upload script
+python3 -m venv scripts/.venv && scripts/.venv/bin/pip install -r scripts/requirements-dev.txt
+scripts/.venv/bin/python scripts/upload_layer.py [layer] [--source <csv>] [--dry-run]
 # Test: none set up yet
 ```
 

@@ -9,6 +9,9 @@
     "lint": "eslint",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
+    "lint:py": "scripts/.venv/bin/ruff check scripts",
+    "format:py": "scripts/.venv/bin/ruff format scripts",
+    "format:py:check": "scripts/.venv/bin/ruff format --check scripts",
     "check:geoserver": "node --env-file-if-exists=.env scripts/check-geoserver.mjs",
     "check:layers": "tsx scripts/check-layers.ts"
   },
