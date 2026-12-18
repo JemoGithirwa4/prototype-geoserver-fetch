@@ -56,7 +56,7 @@ data/                    Ethiopia_healthfacilities.csv (moved from the root)
 - **Feature 1 (scaffold)**: the Next.js app, dependencies, `config/map.json`, an empty map centered from it, both `.env.example` files, `.gitignore`, ESLint and tsconfig excludes for `scripts/.venv`, `npm run check:geoserver`, moving the CSV to `data/`, and deleting the root `upload_layer.py`. `.gitignore` and that deletion land **before the first commit** (the sample holds the internal hostname and placeholder credentials).
 - **Feature 3**: `config/layers/health_facilities.json`, `lib/layers/` (types + registry).
 - **Feature 4**: `scripts/upload_layer.py`, `scripts/requirements.txt`.
-- **Feature 5**: `app/api/wfs/route.ts`, `lib/wfs.ts`, `lib/filter.ts`, and the facility layers on the map.
+- **Feature 5**: `app/api/wfs/route.ts`, `lib/wfs.ts`, `lib/features.ts`, and the facility layers on the map.
 
 ### Boundaries the build must keep
 
@@ -70,7 +70,7 @@ data/                    Ethiopia_healthfacilities.csv (moved from the root)
 
 Based on the vector part of your sample. Raster code is dropped.
 
-**Command**: `python scripts/upload_layer.py [layer]`. `layer` is a config name in `config/layers/`. It defaults to the only file there, and errors if there are several and none is named. The repo root is `Path(__file__).resolve().parents[1]`. Every path (both env files, config, the CSV) resolves from it, never from the current directory.
+**Command**: `python scripts/upload_layer.py [layer]`. `layer` is a config name in `config/layers/`. It defaults to the only file there, and errors if there are several and none is named. The repo root is `Path(__file__).resolve().parents[1]`. Every path (both env files, config, the CSV) resolves from it, never from the current directory. The one deliberate exception is a `--source` path you type on the command line: it resolves from the current directory, like any CLI argument.
 
 1. **Settings.** `load_dotenv(root/".env")` then `load_dotenv(root/"scripts"/".env")`, by explicit path. Read `GEOSERVER_URL` (strip a trailing `/`), `GEOSERVER_WORKSPACE`, `GEOSERVER_USER`, `GEOSERVER_PASSWORD`. If any is missing, exit non zero and name the file it belongs in.
 2. **Config.** Read `config/layers/<layer>.json`. Validate the layer name against `^[a-z][a-z0-9_]{0,29}$`, and every Shapefile field name as 10 chars or fewer. Fail on any violation.

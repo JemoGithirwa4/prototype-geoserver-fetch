@@ -17,7 +17,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 3 | Layer data model & config | Foundation | done |
 | 4 | Upload script | Slice 1 | done |
 | 5 | Facilities map | Slice 2 | done |
-| 6 | Layer panel | Slice 3 | planned |
+| 6 | Layer panel | Slice 3 | in-progress |
 | 7 | Facility info box | Slice 3 | planned |
 
 ## Foundations
@@ -68,10 +68,17 @@ spec [0001](../specs/0001-stack-architecture/index.md) (WFS read contract), [000
 
 ## Slice 3: Panel and info box
 
-### 6. Layer panel · needs a decision
+### 6. Layer panel · in-progress
 A side panel like the dudumapper dataset card: dataset title and short description at the top, a toggle per facility type (Diagnosis Only, Diagnosis and Treatment), "show only", "show all", "hide all", and a legend with purple and green cross icons that match the markers. Driven by the layer config.
 **Done when:** each toggle shows or hides its type on the map, "show only" leaves just that type, "show all" and "hide all" work, and the legend icons match the map markers.
-- [ ] Design it (spec): `/architect layer panel`
+spec [0003](../specs/0003-layer-panel/index.md)
+- [x] Design it (spec): `/architect layer panel`
+- [ ] Build it: `/develop layer panel`
+  - [ ] Visibility functions and `npm run check:panel` (AC-7)
+  - [ ] State lifted into `MapClient`, docked panel with title, description and checkboxes, then Only, Show all, Hide all (AC-1 to AC-4, AC-10)
+  - [ ] Shared marker source in `lib/markers.ts`, final cross look, legend icons (AC-6, AC-7)
+  - [ ] Per card loading, error and counts, `MapStatus` removed; small screen and accessibility pass, boundary greps and the `test_layer` rehearsal (AC-5, AC-8 to AC-12)
+- [ ] Verify it: `/check verify layer panel`
 
 ### 7. Facility info box
 Replaces popups with a small fixed box (for example bottom left of the map) that shows the clicked facility's name, VL facility type, and coordinates.
