@@ -53,8 +53,8 @@ spec [0002](../specs/0002-layer-data-model-config/index.md) · code in `config/l
 A script that loads `Ethiopia_healthfacilities.csv` into GeoServer through its REST API and publishes the layer. Data rules are already decided: `New_Latitude` / `New_Longitude` are the canonical coordinates (ignore `Latitude` / `Longitude`); strip the UTF-8 BOM; trim names; keep UTF-8 (one name has an accent); reject any row with missing coordinates or coordinates outside Ethiopia's bounding box (3 to 15 N, 33 to 48 E) and print a report of rejected rows rather than fixing them.
 **Done when:** running the script against a fresh GeoServer publishes the layer with 59 features, reports 0 rejected, and running it again does not duplicate anything. Tefera Hailu Mémorial Hospital renders correctly via WFS.
 spec [0001](../specs/0001-stack-architecture/index.md) (upload contract), [0002](../specs/0002-layer-data-model-config/index.md) (AC-7 to AC-9) · code in `scripts/upload_layer.py`, `scripts/requirements*.txt`
-- [ ] Build it: `/develop upload script`
-- [ ] Verify it: `/check verify upload script`
+- [x] Build it: `/develop upload script`
+- [x] Verify it: `/check verify upload script`
 - [ ] Test it: `/test upload script`
 
 ## Slice 2: Facilities on a map
