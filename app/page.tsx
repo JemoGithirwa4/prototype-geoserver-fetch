@@ -1,15 +1,13 @@
 import MapClient from "@/components/MapClient";
 import { layerList } from "@/lib/layers";
 
-// Importing the registry here makes `npm run build` validate every layer
-// config (spec 0002). Only the names go into the page for now; the map gets
-// the configs in feature 5.
-const layerNames = layerList.map((l) => l.name).join(" ");
-
+// The registry is imported here, in a static Server Component, so
+// `npm run build` validates every layer config (spec 0002). The configs are
+// plain JSON, so they pass straight to the client map as props.
 export default function Home() {
   return (
-    <main className="page" data-layers={layerNames}>
-      <MapClient />
+    <main className="page">
+      <MapClient layers={layerList} />
     </main>
   );
 }
