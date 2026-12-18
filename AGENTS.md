@@ -46,6 +46,7 @@ npm run lint               # Lint (ESLint, next core web vitals + TS)
 npm run format             # Format (Prettier, defaults)
 npm run format:check       # Check formatting without writing
 npm run check:geoserver    # Anonymous WFS GetCapabilities against GEOSERVER_URL in .env
+npm run check:layers       # Validate config/layers/*.json and the lib/layers/ registry (tsx, spec 0002)
 npm run lint:py            # Lint Python (ruff check scripts, needs scripts/.venv)
 npm run format:py          # Format Python (ruff format scripts)
 npm run format:py:check    # Check Python formatting without writing
@@ -57,6 +58,8 @@ npm run test:py            # Test the upload script (pytest in scripts/tests, no
 scripts/.venv/bin/pytest scripts/tests/test_rows.py -q   # Run one test file
 ```
 
+Tests: pytest only (`test-preferences.json`, `scripts/tests/test_*.py`). The TypeScript side has no test runner yet; `npm run check:layers` is its check.
+
 ## Specs
 
 Stored in `docs/specs/NNNN-title/` (`index.md`, `rationale.md`, `verify.md`). Scope lives in `docs/scope/scope.md`.
@@ -64,12 +67,14 @@ Stored in `docs/specs/NNNN-title/` (`index.md`, `rationale.md`, `verify.md`). Sc
 ## Rules
 
 - **Do not upgrade Next.js, React, or react-leaflet unless the engineer asks.** Versions track the Next.js project this prototype will be ported into. This counts as declining the Next.js upgrade reminders above.
-- `lib/` is framework free TypeScript (no React or Next imports). `components/` only render.
+- `lib/` is framework free TypeScript (no React or Next imports). `components/` render and hold React state only: fetching goes through `lib/wfs.ts`, grouping through `lib/features.ts`, and no GeoServer, config-parsing or grouping logic lives in a component.
 - The map is client only: `app/page.tsx` stays a Server Component and renders `components/MapClient.tsx`, which loads `MapView` with `next/dynamic(..., { ssr: false })`.
 - No default Leaflet PNG markers. Use `CircleMarker` or a `divIcon`.
 - Filter by mounting one `LayerGroup` per type value from React state. Never hide features via `style`, never change `<GeoJSON data>` after mount, no imperative `addLayer`/`removeLayer`.
 - Config comes from `config/*.json` through static imports (the `lib/layers/` registry). Never read `config/` with `fs` at runtime. Never hardcode a layer field name.
 - The browser never calls GeoServer directly; only `app/api/wfs/route.ts` does, and only WFS GetFeature (never `/rest`). `lib/wfs.ts` is the only code that knows the proxy path.
+- `lib/features.ts` groups a layer's features by its config type field and owns the visibility keys (`groupKey`). Components take groups from it and never regroup.
+- `scripts/upload_layer.py` resolves every path (env files, config, the config's `source` CSV) from the repo root (`ROOT`), never the current directory. The one exception is a typed `--source` path, which resolves from the current directory like any CLI argument.
 - Env split: root `.env` holds `GEOSERVER_URL` and `GEOSERVER_WORKSPACE` only; REST credentials live only in `scripts/.env`. Do not create `.env.local` or `.env.development`.
 - `cacheComponents` stays off in `next.config.ts` (the WFS route uses `dynamic = "force-dynamic"`).
 
