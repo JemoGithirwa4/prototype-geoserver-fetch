@@ -16,7 +16,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 2 | Coding standards & tooling | Foundation | done |
 | 3 | Layer data model & config | Foundation | done |
 | 4 | Upload script | Slice 1 | done |
-| 5 | Facilities map | Slice 2 | in-progress |
+| 5 | Facilities map | Slice 2 | done |
 | 6 | Layer panel | Slice 3 | planned |
 | 7 | Facility info box | Slice 3 | planned |
 
@@ -59,11 +59,12 @@ spec [0001](../specs/0001-stack-architecture/index.md) (upload contract), [0002]
 
 ## Slice 2: Facilities on a map
 
-### 5. Facilities map · in-progress
+### 5. Facilities map · done
 An OpenStreetMap basemap that loads the published layer from GeoServer as WFS GeoJSON and draws every facility. With this slice the prototype is a usable whole.
 **Done when:** the page opens centered on Ethiopia, all 59 facilities appear, and a clear message shows if GeoServer is unreachable.
 spec [0001](../specs/0001-stack-architecture/index.md) (WFS read contract), [0002](../specs/0002-layer-data-model-config/index.md) (Value sourcing, AC-10, AC-11) · code in `app/api/wfs/route.ts`, `lib/wfs.ts`, `lib/features.ts`, `components/`
 - [x] Build it: `/develop facilities map`
+- [x] Verify it: `/check verify facilities map`
 
 ## Slice 3: Panel and info box
 
