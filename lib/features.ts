@@ -71,3 +71,62 @@ export function groupFeatures(
 
   return { groups, skippedType, skippedGeometry };
 }
+
+// Panel actions (spec 0003). Each returns a new object, touches only this
+// layer's keys, and counts a missing key as false. A value not in
+// layer.values returns `vis` unchanged (same reference).
+
+const hasValue = (layer: LayerConfig, value: string): boolean =>
+  layer.values.some((v) => v.value === value);
+
+/** Set every value of the layer to the result of `pick`. */
+function setLayer(
+  vis: Visibility,
+  layer: LayerConfig,
+  pick: (value: string) => boolean,
+): Visibility {
+  const next: Record<string, boolean> = { ...vis };
+  for (const v of layer.values)
+    next[groupKey(layer.name, v.value)] = pick(v.value);
+  return next;
+}
+
+export function toggleType(
+  vis: Visibility,
+  layer: LayerConfig,
+  value: string,
+): Visibility {
+  if (!hasValue(layer, value)) return vis;
+  const key = groupKey(layer.name, value);
+  return { ...vis, [key]: !vis[key] };
+}
+
+export function showOnly(
+  vis: Visibility,
+  layer: LayerConfig,
+  value: string,
+): Visibility {
+  if (!hasValue(layer, value)) return vis;
+  return setLayer(vis, layer, (v) => v === value);
+}
+
+export const showAll = (vis: Visibility, layer: LayerConfig): Visibility =>
+  setLayer(vis, layer, () => true);
+
+export const hideAll = (vis: Visibility, layer: LayerConfig): Visibility =>
+  setLayer(vis, layer, () => false);
+
+/** Number of drawn features of one type. */
+export const groupCount = (data: GroupedLayer, value: string): number =>
+  data.groups.get(value)?.length ?? 0;
+
+/** Label of the fields[] entry named by typeField (the panel's legend). */
+export function typeFieldLabel(layer: LayerConfig): string {
+  const field = layer.fields.find((f) => f.name === layer.typeField);
+  if (!field) {
+    throw new Error(
+      `layer ${layer.name}: typeField ${layer.typeField} is not in fields`,
+    );
+  }
+  return field.label;
+}

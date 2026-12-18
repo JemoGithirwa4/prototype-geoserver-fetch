@@ -20,6 +20,28 @@ body {
   height: 100dvh;
 }
 
+/* Panel plus map (spec 0003, Layout). The panel's size comes from the grid
+   only, never from its content, so the map never needs invalidateSize. */
+.map-layout {
+  display: grid;
+  grid-template-columns: 20rem minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  height: 100%;
+}
+
+@media (width < 48rem) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 40dvh minmax(0, 1fr);
+  }
+}
+
+.map-area {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
 .map {
   height: 100%;
   width: 100%;
@@ -32,11 +54,6 @@ body {
   background: #f2f2f2;
 }
 
-.map-frame {
-  position: relative;
-  height: 100%;
-}
-
 /* Overrides Leaflet's default .leaflet-div-icon white box. */
 .feature-marker {
   background: none;
@@ -47,29 +64,129 @@ body {
   display: block;
 }
 
-.map-status {
-  position: absolute;
-  top: 0.75rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 1000; /* above Leaflet panes and controls */
-  display: grid;
-  gap: 0.5rem;
-  width: min(32rem, calc(100% - 6rem));
-  pointer-events: none;
+.marker-swatch {
+  display: inline-flex;
 }
 
-.map-status__item {
-  margin: 0;
-  padding: 0.6rem 0.9rem;
-  border-radius: 6px;
-  background: #fff;
+/* Layer panel */
+.layer-panel {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem;
+  background: #fafafa;
+  border-right: 1px solid #ddd;
   color: #222;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.25);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
   line-height: 1.4;
 }
 
-.map-status__item--error {
+@media (width < 48rem) {
+  .layer-panel {
+    border-right: none;
+    border-bottom: 1px solid #ddd;
+  }
+}
+
+.layer-card + .layer-card {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #ddd;
+}
+
+.layer-card__title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+}
+
+.layer-card__description {
+  margin: 0 0 0.5rem;
+  color: #444;
+}
+
+.layer-card__status,
+.layer-card__error {
+  margin: 0 0 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+/* Kept in the layout (not display: none) so screen readers announce it. */
+.layer-card__status:empty {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.layer-card__error {
   border-left: 4px solid #b42318;
+}
+
+.layer-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.layer-panel button {
+  min-height: 24px;
+  padding: 0.2rem 0.6rem;
+  font: inherit;
+  font-size: 0.85rem;
+  border: 1px solid #888;
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  cursor: pointer;
+}
+
+.layer-panel button:hover {
+  background: #f0f0f0;
+}
+
+/* Keep a visible focus ring on every control (AC-9). */
+.layer-panel button:focus-visible,
+.layer-panel input:focus-visible {
+  outline: 2px solid #1a5fb4;
+  outline-offset: 2px;
+}
+
+.layer-card__types {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.layer-card__types legend {
+  padding: 0;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.layer-card__types ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+
+.type-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.type-row__label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 24px;
+  cursor: pointer;
+}
+
+.type-row__count {
+  color: #555;
 }

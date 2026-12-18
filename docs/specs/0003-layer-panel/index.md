@@ -1,7 +1,7 @@
 # 0003. Layer panel with toggles and legend
 
 **Date**: 2026-12-18
-**Status**: Proposed
+**Status**: In Progress
 
 ## Summary
 
