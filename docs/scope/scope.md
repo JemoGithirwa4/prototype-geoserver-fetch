@@ -14,7 +14,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 |---|---------|-------|--------|
 | 1 | Stack & architecture | Foundation | done |
 | 2 | Coding standards & tooling | Foundation | done |
-| 3 | Layer data model & config | Foundation | in-progress |
+| 3 | Layer data model & config | Foundation | done |
 | 4 | Upload script | Slice 1 | planned |
 | 5 | Facilities map | Slice 2 | planned |
 | 6 | Layer panel | Slice 3 | planned |
@@ -36,7 +36,7 @@ Capture conventions from the real scaffolded project, then install light lint an
 - [x] Capture conventions + tooling choices: `/audit`
 - [x] Install format tooling: `/develop coding standards & tooling`
 
-### 3. Layer data model & config · in-progress
+### 3. Layer data model & config · done
 How the facilities live in GeoServer (store kind, workspace and layer names, attribute names and types, CRS), plus the small config that keeps the layer generic: layer name, the type field (`VL_Facility_Type`), its values, and their colors.
 **Done when:** the layer schema and the config shape are recorded, and a second dataset could be added by writing a new config, not new code.
 spec [0002](../specs/0002-layer-data-model-config/index.md) · code in `config/layers/`, `lib/layers/`, `scripts/check-layers.ts`
@@ -45,7 +45,7 @@ spec [0002](../specs/0002-layer-data-model-config/index.md) · code in `config/l
   - [x] Layer config JSON and TS types (AC-1, AC-2)
   - [x] Validator, registry, and build time load from `app/page.tsx` (AC-2, AC-3, AC-4)
   - [x] `check:layers` script with fixtures, grep checks, second layer rehearsal (AC-3, AC-5, AC-6)
-- [ ] Verify it: `/check verify layer data model & config`
+- [x] Verify it: `/check verify layer data model & config`
 
 ## Slice 1: Data in GeoServer
 

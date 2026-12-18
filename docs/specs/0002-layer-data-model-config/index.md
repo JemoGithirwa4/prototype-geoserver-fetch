@@ -1,7 +1,7 @@
 # 0002. Layer data model and shared layer config
 
 **Date**: 2026-12-18
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
