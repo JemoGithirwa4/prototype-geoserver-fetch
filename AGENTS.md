@@ -53,7 +53,8 @@ npm run format:py:check    # Check Python formatting without writing
 # Python venv for the upload script
 python3 -m venv scripts/.venv && scripts/.venv/bin/pip install -r scripts/requirements-dev.txt
 scripts/.venv/bin/python scripts/upload_layer.py [layer] [--source <csv>] [--dry-run]
-# Test: none set up yet
+npm run test:py            # Test the upload script (pytest in scripts/tests, no network)
+scripts/.venv/bin/pytest scripts/tests/test_rows.py -q   # Run one test file
 ```
 
 ## Specs

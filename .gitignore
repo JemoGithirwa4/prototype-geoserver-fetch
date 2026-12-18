@@ -26,6 +26,7 @@ scripts/.venv/
 scripts/build/
 *.zip
 __pycache__/
+.pytest_cache/
 
 # typescript
 *.tsbuildinfo
