@@ -344,9 +344,9 @@ AC-7 to AC-9 are built by feature 4 (`/develop upload script`); AC-10 and AC-11 
 
 ## Follow-up
 
-- [ ] Feature 4 builds the Python loader to *How the Python script reads the config*, including `--source`, `--dry-run`, and AC-7 to AC-9.
-- [ ] Feature 6 decides the cross icon look (shape, size, stroke) within `marker: "divIcon"` and the `values[].color`s.
-- [ ] Features 5 to 7 settle their own UI details: initial visibility (suggested: all values on), state and React keys across layers (suggested: `${layer}:${value}`), whether the info box repeats `titleField` as a row (suggested: no), coordinate precision (suggested: 5 decimals), and whether `bounds` drives `fitBounds` (suggested: no, `config/map.json` view stays the start view).
+- [x] Feature 4 builds the Python loader to *How the Python script reads the config*, including `--source`, `--dry-run`, and AC-7 to AC-9. → [verify.md](verify.md)
+- [x] Feature 6 decides the cross icon look (shape, size, stroke) within `marker: "divIcon"` and the `values[].color`s. → spec 0003 *Marker look*
+- [x] Features 5 to 7 settle their own UI details: initial visibility (suggested: all values on), state and React keys across layers (suggested: `${layer}:${value}`), whether the info box repeats `titleField` as a row (suggested: no), coordinate precision (suggested: 5 decimals), and whether `bounds` drives `fitBounds` (suggested: no, `config/map.json` view stays the start view). → all suggested defaults adopted
 - [ ] When `/test` sets up a runner, move the `check:layers` fixtures into unit tests.
 
 ## Rationale

@@ -150,8 +150,8 @@ Decision spec: the scaffold steps are derived by `/develop` from `## Proposed st
 ## Follow-up
 
 - [ ] Connect the official Next.js MCP server (your setup step): `claude mcp add next-devtools -- npx -y next-devtools-mcp@0.4.2` (needs Node 20.19+). It gives the agent live build and route errors from the dev server.
-- [ ] Record in root `AGENTS.md` (`/audit`): skill `vercel-react-best-practices` under `## Agent skills`; MCP `next-devtools`; declined: the community Leaflet, GeoServer and Next.js pattern skills, and `geoserver-mcp`.
-- [ ] Create your local `.env` and `scripts/.env` from their `.env.example` files. Neither exists yet. The URL is currently hardcoded in the root `upload_layer.py`.
+- [x] Record in root `AGENTS.md` (`/audit`): skill `vercel-react-best-practices` under `## Agent skills`; MCP `next-devtools`; declined: the community Leaflet, GeoServer and Next.js pattern skills, and `geoserver-mcp`.
+- [x] Create your local `.env` and `scripts/.env` from their `.env.example` files. Both now exist, and `scripts/upload_layer.py` reads them from the repo root (`ROOT`).
 - [ ] Check the target project's React major before porting. react-leaflet 5 requires React 19. If the target is on React 18, the port needs react-leaflet 4.x instead (its API is nearly identical).
 
 ## Rationale
