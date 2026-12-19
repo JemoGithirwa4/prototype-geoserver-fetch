@@ -18,7 +18,7 @@ _These are recommendations to keep your build orderly, not requirements. Skip an
 | 4 | Upload script | Slice 1 | done |
 | 5 | Facilities map | Slice 2 | done |
 | 6 | Layer panel | Slice 3 | done |
-| 7 | Facility info box | Slice 3 | in-progress |
+| 7 | Facility info box | Slice 3 | done |
 
 ## Foundations
 
@@ -80,7 +80,7 @@ spec [0003](../specs/0003-layer-panel/index.md) · code in `components/`, `lib/f
   - [x] Per card loading, error and counts, `MapStatus` removed; small screen and accessibility pass, boundary greps and the `test_layer` rehearsal (AC-5, AC-8 to AC-12)
 - [x] Verify it: `/check verify layer panel`
 
-### 7. Facility info box · in-progress
+### 7. Facility info box · done
 Replaces popups with a small fixed box (for example bottom left of the map) that shows the clicked facility's name, VL facility type, and coordinates.
 **Done when:** clicking a facility fills the box, clicking another updates it, and clicking empty map or the close button clears it.
 spec [0002](../specs/0002-layer-data-model-config/index.md) (Value sourcing, AC-5, AC-11), [0003](../specs/0003-layer-panel/index.md) (state in `MapClient`) · code in `lib/info.ts`, `components/InfoBox.tsx`, `components/MapClient.tsx`, `components/MapView.tsx`, `components/LayerFeatures.tsx`, `components/FeatureMarker.tsx`, `scripts/check-info.ts`, `app/globals.css`
@@ -88,7 +88,7 @@ spec [0002](../specs/0002-layer-data-model-config/index.md) (Value sourcing, AC-
   - [x] Pure content and lookup functions in `lib/info.ts`, plus `npm run check:info`
   - [x] Selection state in `MapClient`, marker click to select, empty map click to clear
   - [x] Info box region, close button, placement and styling; boundary greps and checks
-- [ ] Verify it: `/check verify facility info box`
+- [x] Verify it: `/check verify facility info box`
 
 ## Deferred
 Out of scope for the current build pass, kept so the plan stays honest.
