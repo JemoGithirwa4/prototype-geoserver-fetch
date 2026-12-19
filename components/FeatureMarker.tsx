@@ -28,9 +28,19 @@ interface Props {
   kind: MarkerKind;
   color: HexColor;
   position: LatLng;
+  onClick: () => void;
 }
 
-export default function FeatureMarker({ kind, color, position }: Props) {
+// A marker click must not reach the map, whose click clears the selection.
+// Leaflet's Marker already defaults to bubblingMouseEvents: false; a
+// CircleMarker (a Path) defaults to true, so it is switched off here.
+export default function FeatureMarker({
+  kind,
+  color,
+  position,
+  onClick,
+}: Props) {
+  const eventHandlers = { click: onClick };
   if (kind === "circleMarker") {
     const { radius, ...pathOptions } = circleStyle(color);
     return (
@@ -38,8 +48,16 @@ export default function FeatureMarker({ kind, color, position }: Props) {
         center={position}
         radius={radius}
         pathOptions={pathOptions}
+        bubblingMouseEvents={false}
+        eventHandlers={eventHandlers}
       />
     );
   }
-  return <Marker position={position} icon={crossIcon(color)} />;
+  return (
+    <Marker
+      position={position}
+      icon={crossIcon(color)}
+      eventHandlers={eventHandlers}
+    />
+  );
 }

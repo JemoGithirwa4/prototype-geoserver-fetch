@@ -15,7 +15,8 @@
     "test:py": "scripts/.venv/bin/pytest scripts/tests",
     "check:geoserver": "node --env-file-if-exists=.env scripts/check-geoserver.mjs",
     "check:layers": "tsx scripts/check-layers.ts",
-    "check:panel": "tsx scripts/check-panel.ts"
+    "check:panel": "tsx scripts/check-panel.ts",
+    "check:info": "tsx scripts/check-info.ts"
   },
   "dependencies": {
     "leaflet": "^1.9.4",

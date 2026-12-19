@@ -9,10 +9,16 @@ interface Props {
   layer: LayerConfig;
   data: GroupedLayer;
   visibility: Visibility;
+  onSelect: (key: string) => void;
 }
 
 // One LayerGroup per values[] entry. Hiding a type unmounts its group.
-export default function LayerFeatures({ layer, data, visibility }: Props) {
+export default function LayerFeatures({
+  layer,
+  data,
+  visibility,
+  onSelect,
+}: Props) {
   return layer.values.map((v) => {
     const key = groupKey(layer.name, v.value);
     if (!visibility[key]) return null;
@@ -24,6 +30,7 @@ export default function LayerFeatures({ layer, data, visibility }: Props) {
             kind={layer.marker}
             color={v.color}
             position={item.latlng}
+            onClick={() => onSelect(item.key)}
           />
         ))}
       </LayerGroup>
