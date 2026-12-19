@@ -47,6 +47,8 @@ npm run format             # Format (Prettier, defaults)
 npm run format:check       # Check formatting without writing
 npm run check:geoserver    # Anonymous WFS GetCapabilities against GEOSERVER_URL in .env
 npm run check:layers       # Validate config/layers/*.json and the lib/layers/ registry (tsx, spec 0002)
+npm run check:panel        # Check the lib/features.ts visibility functions and lib/markers.ts (tsx, spec 0003)
+npm run check:info         # Check the lib/info.ts content and lookup functions (tsx, feature 7)
 npm run lint:py            # Lint Python (ruff check scripts, needs scripts/.venv)
 npm run format:py          # Format Python (ruff format scripts)
 npm run format:py:check    # Check Python formatting without writing
@@ -58,7 +60,7 @@ npm run test:py            # Test the upload script (pytest in scripts/tests, no
 scripts/.venv/bin/pytest scripts/tests/test_rows.py -q   # Run one test file
 ```
 
-Tests: pytest only (`test-preferences.json`, `scripts/tests/test_*.py`). The TypeScript side has no test runner yet; `npm run check:layers` is its check.
+Tests: pytest only (`test-preferences.json`, `scripts/tests/test_*.py`). The TypeScript side has no test runner yet; `npm run check:layers`, `npm run check:panel` and `npm run check:info` are its checks.
 
 ## Specs
 
@@ -74,6 +76,12 @@ Stored in `docs/specs/NNNN-title/` (`index.md`, `rationale.md`, `verify.md`). Sc
 - Config comes from `config/*.json` through static imports (the `lib/layers/` registry). Never read `config/` with `fs` at runtime. Never hardcode a layer field name.
 - The browser never calls GeoServer directly; only `app/api/wfs/route.ts` does, and only WFS GetFeature (never `/rest`). `lib/wfs.ts` is the only code that knows the proxy path.
 - `lib/features.ts` groups a layer's features by its config type field and owns the visibility keys (`groupKey`). Components take groups from it and never regroup.
+- `components/MapClient.tsx` alone holds layer data, visibility and selection state. `MapView`, `LayerPanel`, `LayerFeatures` and `InfoBox` take them as props and hold none of their own.
+- `lib/markers.ts` (`markerSvg`, `circleStyle`) is the one source for the marker and legend look. The map's `divIcon` and the panel's legend use the same `markerSvg` string.
+- `dangerouslySetInnerHTML` appears only in `components/MarkerSwatch.tsx`, for the `markerSvg` string.
+- `leaflet` and `react-leaflet` are imported only in `MapView`, `LayerFeatures` and `FeatureMarker`, so `LayerPanel` and `InfoBox` render without the map chunk.
+- `lib/info.ts` builds the info box content (heading, rows, coordinates) from the layer config. Components hold no dataset nouns, aria labels included.
+- Every `CircleMarker` gets `bubblingMouseEvents={false}`, so a marker click never reaches the map's click handler that clears the selection.
 - `scripts/upload_layer.py` resolves every path (env files, config, the config's `source` CSV) from the repo root (`ROOT`), never the current directory. The one exception is a typed `--source` path, which resolves from the current directory like any CLI argument.
 - Env split: root `.env` holds `GEOSERVER_URL` and `GEOSERVER_WORKSPACE` only; REST credentials live only in `scripts/.env`. Do not create `.env.local` or `.env.development`.
 - `cacheComponents` stays off in `next.config.ts` (the WFS route uses `dynamic = "force-dynamic"`).
