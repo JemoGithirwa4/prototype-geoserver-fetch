@@ -1,7 +1,7 @@
 # 0003. Layer panel with toggles and legend
 
 **Date**: 2026-12-18
-**Status**: In Progress
+**Status**: Accepted
 
 ## Summary
 
@@ -239,6 +239,6 @@ Skateboard: get a usable panel (title plus working checkboxes) on screen first, 
 
 ## Follow-up
 
-- [ ] `/check verify` writes `verify.md` for this spec from AC-1 to AC-12.
+- [x] `/check verify` writes `verify.md` for this spec from AC-1 to AC-12.
 - [ ] When `/test` adds a TS test runner, move `check:panel` (and `check:layers`) into unit tests.
 - [ ] Spec 0002 Follow-up "Feature 6 decides the cross icon look" is answered by *Marker look* here.
